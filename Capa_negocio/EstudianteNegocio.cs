@@ -8,11 +8,11 @@ namespace CapaNegocio
 {
     public class EstudianteNegocio
     {
-        //Para poder guardar los nombres de los estudiantes en C# tome la via mas entendible
+        //TODO: Para poder guardar los nombres de los estudiantes en C# tome la via mas entendible
         //para mi, en este caso cree el diccionario de los nombres como campo de mi
         //clase EstudianteNegocio, para luego obtener los nombres mediante metodos
         
-        private static Dictionary<int, string> nombres = new Dictionary<int, string> // creo el diccionario, el cual espera int para el id y string para el nombre
+        private static Dictionary<int, string> nombres = new Dictionary<int, string> //TODO: Creo el diccionario, el cual espera int para el id y string para el nombre
            {
                {1,"Freddo Goddofredo" },
                {2, "Wildomero Bardo" },
@@ -22,14 +22,14 @@ namespace CapaNegocio
            };
         public static string ObtenerNombre(int idEstudiante)
         {
-            //El if / else con ContainsKey protege el caso de un id sin nombre
+            //TODO: El if / else con ContainsKey protege el caso de un id sin nombre
             if (nombres.ContainsKey(idEstudiante))
             {
                 return nombres[idEstudiante];
             }
             else
             {
-                return "Estudiante " + idEstudiante; //esto viene siendo una defensa a futuro, por si agregamos
+                return "Estudiante " + idEstudiante; //TODO: Esto viene siendo una defensa a futuro, por si agregamos
                                                      //la opcion de permitir al usuario agregar estudiantes 
             }
         }
@@ -37,9 +37,9 @@ namespace CapaNegocio
         public static DataTable Listar() 
         {
             DataTable tabla = EstudianteDatos.ListarEstudiante();
-            tabla.Columns.Add("nombreEstudiante", typeof(string)); //agregamos los nombre como string
+            tabla.Columns.Add("nombreEstudiante", typeof(string)); //TODO: Agregamos los nombre como string
 
-            foreach (DataRow fila in tabla.Rows) // Establecemos el foreach para que cada final pueda ir asociando los nombres de
+            foreach (DataRow fila in tabla.Rows) //TODO: Establecemos el foreach para que cada final pueda ir asociando los nombres de
                                                  // los estudiantes con sus Ids
             {
                 int id = Convert.ToInt32(fila["idEstudiante"]);

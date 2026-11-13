@@ -75,25 +75,25 @@ namespace CapaPresentacion
             try
             {
                 decimal nota;
-                if (!decimal.TryParse(txtNota.Text, out nota)) //decimal.TryParse intenta convertir el texto y
+                if (!decimal.TryParse(txtNota.Text, out nota)) //TODO: decimal.TryParse intenta convertir el texto y
                                                                //responde true si pudo o false si no ( “abc” o con el campo vacío). 
                                                                //como estoy negando '!', es "si no puedes convertirlo"
                                                                //out es la forma de pedirle que deje un numero dentro de "Nota"
                 {
                     MessageBox.Show("Escriba una nota valida (Solo numeros)");
-                    return; //dentro del mismo if, salgo del metodo, es decir:
+                    return; //TODO: Dentro del mismo if, salgo del metodo, es decir:
                             //luego de mostrar el mensaje, para salir del metodo y no seguir con un valor invalido 
                 }
-                //crea un objeto vacío a partir del molde y las tres líneas siguientes llenan sus propiedades
+                //TODO: Creo un objeto vacío a partir del molde y las tres líneas siguientes llenan sus propiedades
                 //con lo que lee de los controles del FrmCalificacion.
                 var calificacion = new Calificacion();
-                calificacion.IdEstudiante = Convert.ToInt32(cboEstudiante.SelectedValue); //SelectedValue devuelve un tipo genérico (object)
+                calificacion.IdEstudiante = Convert.ToInt32(cboEstudiante.SelectedValue); //TODO: SelectedValue devuelve un tipo genérico (object)
                                                                                           //así que hay que convertirlo a int para que encaje con IdEstudiante.
                                                                                           //Ese valor es el id que guarda el combo por detrás.
                 calificacion.IdMateria = Convert.ToInt32(cboMateria.SelectedValue);
                 calificacion.Nota = nota;
 
-                CalificacionNegocio.Agregar(calificacion); //Si negocio lanza un throw el método se detiene aquí y salta directo al catch
+                CalificacionNegocio.Agregar(calificacion); //TODO: Si negocio lanza un throw el método se detiene aquí y salta directo al catch
                 //Esta parte me ayuda a limpiar los campos después de guardar y mostrar los datos actualizados en el grid.
                 txtNota.Clear();
                 //dgvCalificacion.DataSource = CalificacionNegocio.Listar();
@@ -176,14 +176,14 @@ namespace CapaPresentacion
         {
             try
             {
-                //Dejan las dos etiquetas vacías ("" es un texto sin caracteres), es decir que
+                //TODO: Dejan las dos etiquetas vacías ("" es un texto sin caracteres), es decir que
                 //se hace al inicio para borrar el resultado de la consulta anterior.
                 lblPromedio.Text = "";
                 lblCondicion.Text = "";
 
-                //leo que estudiante eligio el usuario
+                //TODO: Leo que estudiante eligio el usuario
                 int idEstudiante = Convert.ToInt32(cboEstudiante.SelectedValue);
-                //le pido a negocio sus calificaciones y las pongo en el grid
+                //TODO: Le pido a negocio sus calificaciones y las pongo en el grid
                 DataTable tabla = CalificacionNegocio.ListarPorEstudiante(idEstudiante);
                 //dgvCalificacion.DataSource = tabla;
                 MostrarCalificaciones(tabla);
@@ -191,8 +191,8 @@ namespace CapaPresentacion
                 decimal promedio = CalificacionNegocio.CalcularPromedio(tabla);
                 string condicion = CalificacionNegocio.ObtenerCondicion(promedio);
 
-                lblPromedio.Text = "Promedio: " + Math.Round(promedio, 2); //uso Math.Round para redondear a dos decimales. C# convierte el número a texto solo
-                lblCondicion.Text = condicion; //Muestra lo que devolvió ObtenerCondicion
+                lblPromedio.Text = "Promedio: " + Math.Round(promedio, 2); //TODO: Uso Math.Round para redondear a dos decimales. C# convierte el número a texto solo
+                lblCondicion.Text = condicion; //TODO: Muestra lo que devolvió ObtenerCondicion
             }
             catch (Exception ex)
             {

@@ -8,19 +8,23 @@ namespace CapaDatos
 {
     public class CalificacionDatos
     {
-        //los datatale me permiten tomar los datos de sql y llamarlos para que se muestren en los respectivos forms
+        //TODO: Los datatale me permiten tomar los datos de sql y llamarlos para que se muestren en los respectivos forms
         //Un DataTable es una tabla en memoria, y el método la devuelve hacia arriba para que el negocio y el formulario la muestren.
         public static DataTable ListarCalificacion()
         {
             var tabla = new DataTable();
-            using (var conexion = new SqlConnection(Conexion.Cadena))
+            using (var conexion = new SqlConnection(Conexion.Cadena)) //TODO: Los using (...) tiene por debajo try/finally, lo que hace
+                                                                      //que luego de ejecutar el bloque la conexion cierre y quede
+                                                                      //libre de inmediato para que el programa la pueda utilizar
+                                                                      //y asi evitar que se acumulen conexiones de sql inecesariamente,
+                                                                      //lo cual me daria error “Timeout expired... max pool size was reached” o algo similar
             using (var comando = new SqlCommand(@"SELECT c.idCalificaciones,c.idEstudiante, m.nombreMateria, c.nota
                                                   FROM Calificaciones c
                                                   INNER JOIN Materia m ON c.idMateria = m.idMateria", conexion))
             using (var adaptador = new SqlDataAdapter(comando))
 
             {
-                adaptador.Fill(tabla); // Fill abre la conexión, ejecuta el SELECT y llena la tabla.
+                adaptador.Fill(tabla); // TODO: Fill abre la conexión, ejecuta el SELECT y llena la tabla.
             }
             return tabla;
 
@@ -33,36 +37,36 @@ namespace CapaDatos
             using (var comando = new SqlCommand(@"SELECT c.idCalificaciones,c.idEstudiante, m.nombreMateria, c.nota 
                                                 FROM Calificaciones c INNER JOIN Materia m ON c.idMateria = m.idMateria 
                                                 WHERE c.idEstudiante = @idEstudiante", conexion))
-            using (var adaptador = new SqlDataAdapter(comando)) //con el adaptador no necesito utilizar conexion.Open()
+            using (var adaptador = new SqlDataAdapter(comando)) //TODO: Con el adaptador no necesito utilizar conexion.Open()
             {
-                comando.Parameters.AddWithValue("@idEstudiante",idEstudiante); // El parámetro se agrega antes de Fill porque Fill
+                comando.Parameters.AddWithValue("@idEstudiante",idEstudiante); // TODO: El parámetro se agrega antes de Fill porque Fill
                                                                                // es el que ejecuta la consulta. Si lo agrego después SQL la ejecuta sin el valor.
                 adaptador.Fill(tabla);
             }
             return tabla;
         }
 
-        // Aqui se inserta una calificación nueva.
+        // TODO: Aqui se inserta una calificación nueva.
         public static void AgregarCalificacion(int idEstudiante, int idMateria, decimal nota  ) 
         {
             using (var conexion = new SqlConnection(Conexion.Cadena))
             using (var comando = new SqlCommand(
                 "INSERT INTO Calificaciones (idEstudiante, idMateria, nota) Values (@idEstudiante, @idMateria, @nota)", conexion))
             {
-                // Los parámetros (@) evitan pegar valores dentro del texto SQL,
+                // TODO: Los parámetros (@) evitan pegar valores dentro del texto SQL,
                 // lo que previene la inyección SQL.
                 comando.Parameters.AddWithValue("@idEstudiante", idEstudiante);
                 comando.Parameters.AddWithValue("@idMateria", idMateria);
                 comando.Parameters.AddWithValue("@nota", nota);
 
                 conexion.Open();
-                // ExecuteNonQuery se usa cuando NO esperas filas de vuelta.
+                // TODO: ExecuteNonQuery se usa cuando NO esperas filas de vuelta.
                 comando.ExecuteNonQuery();  //Aca ejecuta los INSERT , UPDATE, DELETE.
             }
         }
 
 
-        // Devuelve true si ya existe una calificación para estudiante + materia.
+        // TODO: Devuelve true si ya existe una calificación para estudiante + materia.
         // Lo usa el negocio para dar un mensaje claro
         // antes de que el UNIQUE de la base de datos de error.
         public static bool Existe(int idEstudiante, int idMateria) 
@@ -77,7 +81,7 @@ namespace CapaDatos
                 comando.Parameters.AddWithValue("@idMateria", idMateria);
 
                 conexion.Open();
-                cantidad = Convert.ToInt32(comando.ExecuteScalar());   //ExecuteScalar devuelve UN solo valor(la primera celda del resultado):
+                cantidad = Convert.ToInt32(comando.ExecuteScalar());   //TODO: ExecuteScalar devuelve UN solo valor(la primera celda del resultado):
                                                                        // aquí, el conteo de coincidencias.
             }
             if (cantidad > 0) 
