@@ -18,6 +18,8 @@ namespace CapaPresentacion
 
         private readonly CalificacionNegocio negocio = new CalificacionNegocio();
 
+
+
         private void btnListar_Click(object sender, EventArgs e)
         {
             try
@@ -50,11 +52,11 @@ namespace CapaPresentacion
             {
                 cboMateria.DisplayMember = "nombreMateria";
                 cboMateria.ValueMember = "idMateria";
-                cboMateria.DataSource = MateriaNegocio.Listar();
+                cboMateria.DataSource =  new MateriaNegocio().Listar();
 
                 cboEstudiante.DisplayMember = "nombreEstudiante";
                 cboEstudiante.ValueMember = "idEstudiante";
-                cboEstudiante.DataSource = EstudianteNegocio.Listar();
+                cboEstudiante.DataSource = new EstudianteNegocio().Listar();
 
 
             }

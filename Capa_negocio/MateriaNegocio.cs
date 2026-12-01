@@ -8,7 +8,7 @@ namespace CapaNegocio
 {
     public class MateriaNegocio
     {
-        public static DataTable Listar() 
+        public DataTable Listar() 
         {
             return MateriaDatos.ListarMateria();
         }
