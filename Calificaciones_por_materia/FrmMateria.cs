@@ -13,7 +13,7 @@ namespace Calificaciones_por_materia
         {
             try 
             {
-                dgvMateria.DataSource = MateriaNegocio.Listar();
+                dgvMateria.DataSource = new MateriaNegocio().Listar();
             }
             catch (Exception ex) 
             {
