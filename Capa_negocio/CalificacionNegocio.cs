@@ -9,6 +9,7 @@ namespace CapaNegocio
 {
     public class CalificacionNegocio : IOperacionesCrud<Calificacion>
     {
+        public const decimal NotaAprobatoria = 70;
         public DataTable Listar() 
         {
             DataTable tabla = CalificacionDatos.ListarCalificacion();  //TODO: Pido y guardo 
@@ -91,7 +92,8 @@ namespace CapaNegocio
 
         public static string ObtenerCondicion(decimal promedio) 
         {
-            if (promedio >= 70)
+            //if (promedio >= 70)
+            if (EstaAprobado(promedio))
             {
                 return "Aprobado";
             }
@@ -100,6 +102,19 @@ namespace CapaNegocio
                 return "Reprobado";
             }
         }
-
+       
+        public static bool EstaAprobado(decimal nota)  //TODO: Con fines de expansion, comparamos que la nota sea o no aprobatoria
+                                                       // fuera de obtener condicion,la pregunta "¿aprueba?" vive en un solo método,
+                                                       // y ObtenerCondicion y el semáforo del formulario siempre coincidirán.
+        {
+            if (nota >= NotaAprobatoria)
+            {
+                return true;
+            }
+            else 
+            { 
+                return false; 
+            }
+        }
     }
 }
