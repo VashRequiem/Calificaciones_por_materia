@@ -1,6 +1,6 @@
 ﻿namespace CapaPresentacion
 {
-    partial class FrmCalificacion
+    partial class FrmEntradaCalificacion
     {
         /// <summary>
         /// Required designer variable.

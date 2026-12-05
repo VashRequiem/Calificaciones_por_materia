@@ -9,9 +9,9 @@ using System.Windows.Forms;
 
 namespace CapaPresentacion
 {
-    public partial class FrmCalificacion : Form
+    public partial class FrmEntradaCalificacion : Form
     {
-        public FrmCalificacion()
+        public FrmEntradaCalificacion()
         {
             InitializeComponent();
         }
