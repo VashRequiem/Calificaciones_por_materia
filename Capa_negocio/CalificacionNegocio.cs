@@ -9,30 +9,22 @@ namespace CapaNegocio
 {
     public class CalificacionNegocio : IOperacionesCrud<Calificacion>
     {
-        public const decimal NotaAprobatoria = 70;
-        public DataTable Listar() 
+        public const decimal NotaAprobatoria = 70; //ahora la nota aprobatoria es constante
+        public DataTable Listar()
         {
-            DataTable tabla = CalificacionDatos.ListarCalificacion();  //TODO: Pido y guardo 
-            AgregarNombres(tabla);                                     // Modifico 
-            return tabla;                                              // Devuelvo
+            DataTable tabla = CalificacionDatos.ListarCalificacion();
+            //TODO: Ya no se agregan nombres aqui, porque la consulta de Datos los trae con INNER JOIN,
+            //asi que Negocio solo pasa hacia arriba lo que entrega la capa de datos.
+            return tabla;
         }
+
+
 
         public DataTable ListarPorEstudiante(int idEstudiante)
         {
             DataTable tabla = CalificacionDatos.ListarPorEstudiante(idEstudiante);
-            AgregarNombres(tabla);
+            //TODO: Igual que Listar: el nombre ya viene del JOIN en Datos.
             return tabla;
-        }
-
-        private static void AgregarNombres(DataTable tabla) 
-        {
-            tabla.Columns.Add("nombreEstudiante", typeof(string)); //TODO: Le añade a la tabla una columna nueva y vacía, que guardará texto.
-
-            foreach (DataRow fila in tabla.Rows) 
-            {
-                int id = Convert.ToInt32(fila["idEstudiante"]);
-                fila["nombreEstudiante"] = EstudianteNegocio.ObtenerNombre(id);
-            }
         }
 
 
@@ -49,7 +41,7 @@ namespace CapaNegocio
 
         public void Agregar(Calificacion calificacion) //TODO: Recibo un objeto de tipo Calificacion y aquí lo llamaré calificacion
         {
-            
+
             ValidarRango(calificacion.Nota);
 
             if (CalificacionDatos.Existe(calificacion.IdEstudiante, calificacion.IdMateria)) //TODO: No repetir la combinacion estudiante + materia.
@@ -61,15 +53,15 @@ namespace CapaNegocio
 
         public void Eliminar(int id) //TODO: Similar a mi metodo de Listar(), solo llama a la capa datos
         {
-           CalificacionDatos.EliminarCalificacion(id);
+            CalificacionDatos.EliminarCalificacion(id);
         }
 
         public void Modificar(Calificacion calificacion)
         {
-           
+
             ValidarRango(calificacion.Nota);
 
-            CalificacionDatos.ModificarCalificacion(calificacion.IdCalificaciones,calificacion.Nota);
+            CalificacionDatos.ModificarCalificacion(calificacion.IdCalificaciones, calificacion.Nota);
         }
 
         public static decimal CalcularPromedio(DataTable tabla)
@@ -79,10 +71,10 @@ namespace CapaNegocio
                                        //no se puede promediar porque estaria dividiendo entre 0
             {
                 throw new Exception("Este estudiante no tiene calificaciones.");
-                
+
             }
             decimal suma = 0;
-            foreach (DataRow fila in tabla.Rows) 
+            foreach (DataRow fila in tabla.Rows)
             {
                 suma = suma + Convert.ToDecimal(fila["nota"]); //TODO: La celda devuelve un tipo genérico, por eso Convert.ToDecimal la vuelve número.
             }
@@ -90,7 +82,7 @@ namespace CapaNegocio
 
         }
 
-        public static string ObtenerCondicion(decimal promedio) 
+        public static string ObtenerCondicion(decimal promedio)
         {
             //if (promedio >= 70)
             if (EstaAprobado(promedio))
@@ -102,7 +94,7 @@ namespace CapaNegocio
                 return "Reprobado";
             }
         }
-       
+
         public static bool EstaAprobado(decimal nota)  //TODO: Con fines de expansion, comparamos que la nota sea o no aprobatoria
                                                        // fuera de obtener condicion,la pregunta "¿aprueba?" vive en un solo método,
                                                        // y ObtenerCondicion y el semáforo del formulario siempre coincidirán.
@@ -111,9 +103,9 @@ namespace CapaNegocio
             {
                 return true;
             }
-            else 
-            { 
-                return false; 
+            else
+            {
+                return false;
             }
         }
     }
