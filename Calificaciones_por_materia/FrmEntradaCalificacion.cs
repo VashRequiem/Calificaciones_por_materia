@@ -25,7 +25,7 @@ namespace CapaPresentacion
             try
             {
                 //dgvCalificacion.DataSource = CalificacionNegocio.Listar();
-                 MostrarCalificaciones(negocio.Listar());
+                 ConfigurarGrid.MostrarCalificaciones(dgvCalificacion, negocio.Listar());
             }
             catch (Exception ex)
             {
@@ -101,7 +101,7 @@ namespace CapaPresentacion
                 //Esta parte me ayuda a limpiar los campos después de guardar y mostrar los datos actualizados en el grid.
                 txtNota.Clear();
                 //dgvCalificacion.DataSource = CalificacionNegocio.Listar();
-                MostrarCalificaciones(negocio.Listar());
+                ConfigurarGrid.MostrarCalificaciones(dgvCalificacion, negocio.Listar());
             }
             catch (Exception ex)
             {
@@ -127,7 +127,7 @@ namespace CapaPresentacion
                 {
                     negocio.Eliminar(id);
                     //dgvCalificacion.DataSource = CalificacionNegocio.Listar();
-                    MostrarCalificaciones(negocio.Listar());
+                    ConfigurarGrid.MostrarCalificaciones(dgvCalificacion, negocio.Listar());
                 }
             }
             catch (Exception ex)
@@ -167,7 +167,7 @@ namespace CapaPresentacion
                 negocio.Modificar(calificacion);
                 txtNota.Clear();
                 //dgvCalificacion.DataSource = CalificacionNegocio.Listar();
-                MostrarCalificaciones(negocio.Listar());
+                ConfigurarGrid.MostrarCalificaciones(dgvCalificacion, negocio.Listar());
 
             }
             catch (Exception ex)
@@ -189,8 +189,7 @@ namespace CapaPresentacion
                 int idEstudiante = Convert.ToInt32(cboEstudiante.SelectedValue);
                 //TODO: Le pido a negocio sus calificaciones y las pongo en el grid
                 DataTable tabla = negocio.ListarPorEstudiante(idEstudiante);
-                //dgvCalificacion.DataSource = tabla;
-                MostrarCalificaciones(tabla);
+                ConfigurarGrid.MostrarCalificaciones(dgvCalificacion, tabla);
 
                 decimal promedio = CalificacionNegocio.CalcularPromedio(tabla);
                 string condicion = CalificacionNegocio.ObtenerCondicion(promedio);
@@ -204,7 +203,7 @@ namespace CapaPresentacion
             }
         }
 
-        private void MostrarCalificaciones(DataTable tabla)
+       /* private void MostrarCalificaciones(DataTable tabla)
         {
             dgvCalificacion.DataSource = tabla;
 
@@ -212,7 +211,7 @@ namespace CapaPresentacion
             dgvCalificacion.Columns["idEstudiante"].Visible = false;
 
             dgvCalificacion.Columns["nombreEstudiante"].DisplayIndex = 0;
-        }
+        }*/
 
     }
 }
