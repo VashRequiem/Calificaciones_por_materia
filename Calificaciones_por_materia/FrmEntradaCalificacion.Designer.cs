@@ -37,9 +37,6 @@
             lblNota = new Label();
             btnEliminar = new Button();
             btnModificar = new Button();
-            btnConsultar = new Button();
-            lblPromedio = new Label();
-            lblCondicion = new Label();
             lblEstudiante = new Label();
             label2 = new Label();
             lblCalificaciones = new Label();
@@ -50,17 +47,20 @@
             // 
             dgvCalificacion.BackgroundColor = Color.Linen;
             dgvCalificacion.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvCalificacion.Location = new Point(52, 279);
+            dgvCalificacion.Location = new Point(74, 465);
+            dgvCalificacion.Margin = new Padding(4, 5, 4, 5);
             dgvCalificacion.Name = "dgvCalificacion";
-            dgvCalificacion.Size = new Size(593, 200);
+            dgvCalificacion.RowHeadersWidth = 62;
+            dgvCalificacion.Size = new Size(847, 333);
             dgvCalificacion.TabIndex = 0;
             dgvCalificacion.CellClick += dgvCalificacion_CellClick;
             // 
             // btnListar
             // 
-            btnListar.Location = new Point(300, 140);
+            btnListar.Location = new Point(429, 233);
+            btnListar.Margin = new Padding(4, 5, 4, 5);
             btnListar.Name = "btnListar";
-            btnListar.Size = new Size(75, 23);
+            btnListar.Size = new Size(107, 38);
             btnListar.TabIndex = 1;
             btnListar.Text = "Listar";
             btnListar.UseVisualStyleBackColor = true;
@@ -69,26 +69,29 @@
             // cboMateria
             // 
             cboMateria.FormattingEnabled = true;
-            cboMateria.Location = new Point(191, 99);
+            cboMateria.Location = new Point(273, 165);
+            cboMateria.Margin = new Padding(4, 5, 4, 5);
             cboMateria.Name = "cboMateria";
-            cboMateria.Size = new Size(121, 23);
+            cboMateria.Size = new Size(171, 33);
             cboMateria.TabIndex = 2;
             cboMateria.SelectedIndexChanged += cboMateria_SelectedIndexChanged;
             // 
             // cboEstudiante
             // 
             cboEstudiante.FormattingEnabled = true;
-            cboEstudiante.Location = new Point(57, 100);
+            cboEstudiante.Location = new Point(81, 167);
+            cboEstudiante.Margin = new Padding(4, 5, 4, 5);
             cboEstudiante.Name = "cboEstudiante";
-            cboEstudiante.Size = new Size(121, 23);
+            cboEstudiante.Size = new Size(171, 33);
             cboEstudiante.TabIndex = 3;
             cboEstudiante.SelectedIndexChanged += cboEstudiante_SelectedIndexChanged;
             // 
             // btnAgregar
             // 
-            btnAgregar.Location = new Point(57, 140);
+            btnAgregar.Location = new Point(81, 233);
+            btnAgregar.Margin = new Padding(4, 5, 4, 5);
             btnAgregar.Name = "btnAgregar";
-            btnAgregar.Size = new Size(75, 23);
+            btnAgregar.Size = new Size(107, 38);
             btnAgregar.TabIndex = 4;
             btnAgregar.Text = "Agregar";
             btnAgregar.UseVisualStyleBackColor = true;
@@ -96,26 +99,29 @@
             // 
             // txtNota
             // 
-            txtNota.Location = new Point(318, 99);
+            txtNota.Location = new Point(454, 165);
+            txtNota.Margin = new Padding(4, 5, 4, 5);
             txtNota.Name = "txtNota";
-            txtNota.Size = new Size(57, 23);
+            txtNota.Size = new Size(80, 31);
             txtNota.TabIndex = 5;
             // 
             // lblNota
             // 
             lblNota.AutoSize = true;
-            lblNota.Location = new Point(318, 81);
+            lblNota.Location = new Point(454, 135);
+            lblNota.Margin = new Padding(4, 0, 4, 0);
             lblNota.Name = "lblNota";
-            lblNota.Size = new Size(33, 15);
+            lblNota.Size = new Size(51, 25);
             lblNota.TabIndex = 6;
             lblNota.Text = "Nota";
             // 
             // btnEliminar
             // 
             btnEliminar.BackColor = Color.PaleVioletRed;
-            btnEliminar.Location = new Point(219, 140);
+            btnEliminar.Location = new Point(313, 233);
+            btnEliminar.Margin = new Padding(4, 5, 4, 5);
             btnEliminar.Name = "btnEliminar";
-            btnEliminar.Size = new Size(75, 23);
+            btnEliminar.Size = new Size(107, 38);
             btnEliminar.TabIndex = 7;
             btnEliminar.Text = "Eliminar";
             btnEliminar.UseVisualStyleBackColor = false;
@@ -123,57 +129,32 @@
             // 
             // btnModificar
             // 
-            btnModificar.Location = new Point(138, 140);
+            btnModificar.Location = new Point(197, 233);
+            btnModificar.Margin = new Padding(4, 5, 4, 5);
             btnModificar.Name = "btnModificar";
-            btnModificar.Size = new Size(75, 23);
+            btnModificar.Size = new Size(107, 38);
             btnModificar.TabIndex = 8;
             btnModificar.Text = "Modificar";
             btnModificar.UseVisualStyleBackColor = true;
             btnModificar.Click += btnModificar_Click;
             // 
-            // btnConsultar
-            // 
-            btnConsultar.Location = new Point(505, 94);
-            btnConsultar.Name = "btnConsultar";
-            btnConsultar.Size = new Size(86, 23);
-            btnConsultar.TabIndex = 9;
-            btnConsultar.Text = "Consultar";
-            btnConsultar.UseVisualStyleBackColor = true;
-            btnConsultar.Click += btnConsultar_Click;
-            // 
-            // lblPromedio
-            // 
-            lblPromedio.AutoSize = true;
-            lblPromedio.Location = new Point(518, 125);
-            lblPromedio.Name = "lblPromedio";
-            lblPromedio.Size = new Size(59, 15);
-            lblPromedio.TabIndex = 10;
-            lblPromedio.Text = "Promedio";
-            // 
-            // lblCondicion
-            // 
-            lblCondicion.AutoSize = true;
-            lblCondicion.Location = new Point(518, 140);
-            lblCondicion.Name = "lblCondicion";
-            lblCondicion.Size = new Size(62, 15);
-            lblCondicion.TabIndex = 11;
-            lblCondicion.Text = "Condicion";
-            // 
             // lblEstudiante
             // 
             lblEstudiante.AutoSize = true;
-            lblEstudiante.Location = new Point(52, 82);
+            lblEstudiante.Location = new Point(74, 137);
+            lblEstudiante.Margin = new Padding(4, 0, 4, 0);
             lblEstudiante.Name = "lblEstudiante";
-            lblEstudiante.Size = new Size(62, 15);
+            lblEstudiante.Size = new Size(94, 25);
             lblEstudiante.TabIndex = 12;
             lblEstudiante.Text = "Estudiante";
             // 
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(191, 81);
+            label2.Location = new Point(273, 135);
+            label2.Margin = new Padding(4, 0, 4, 0);
             label2.Name = "label2";
-            label2.Size = new Size(47, 15);
+            label2.Size = new Size(71, 25);
             label2.TabIndex = 13;
             label2.Text = "Materia";
             // 
@@ -181,24 +162,22 @@
             // 
             lblCalificaciones.AutoSize = true;
             lblCalificaciones.BackColor = Color.Snow;
-            lblCalificaciones.Location = new Point(52, 252);
+            lblCalificaciones.Location = new Point(74, 420);
+            lblCalificaciones.Margin = new Padding(4, 0, 4, 0);
             lblCalificaciones.Name = "lblCalificaciones";
-            lblCalificaciones.Size = new Size(80, 15);
+            lblCalificaciones.Size = new Size(117, 25);
             lblCalificaciones.TabIndex = 14;
             lblCalificaciones.Text = "Calificaciones";
             // 
-            // FrmCalificacion
+            // FrmEntradaCalificacion
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Beige;
-            ClientSize = new Size(687, 551);
+            ClientSize = new Size(981, 918);
             Controls.Add(lblCalificaciones);
             Controls.Add(label2);
             Controls.Add(lblEstudiante);
-            Controls.Add(lblCondicion);
-            Controls.Add(lblPromedio);
-            Controls.Add(btnConsultar);
             Controls.Add(btnModificar);
             Controls.Add(btnEliminar);
             Controls.Add(lblNota);
@@ -208,8 +187,9 @@
             Controls.Add(cboMateria);
             Controls.Add(btnListar);
             Controls.Add(dgvCalificacion);
-            Name = "FrmCalificacion";
-            Text = "Registro de Calificaciones";
+            Margin = new Padding(4, 5, 4, 5);
+            Name = "FrmEntradaCalificacion";
+            Text = "Entrada de calificaciones";
             Load += FrmCalificacion_Load;
             ((System.ComponentModel.ISupportInitialize)dgvCalificacion).EndInit();
             ResumeLayout(false);
@@ -227,9 +207,6 @@
         private Label lblNota;
         private Button btnEliminar;
         private Button btnModificar;
-        private Button btnConsultar;
-        private Label lblPromedio;
-        private Label lblCondicion;
         private Label lblEstudiante;
         private Label label2;
         private Label lblCalificaciones;

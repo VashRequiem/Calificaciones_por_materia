@@ -100,7 +100,6 @@ namespace CapaPresentacion
                 negocio.Agregar(calificacion); //TODO: Si negocio lanza un throw el método se detiene aquí y salta directo al catch
                 //Esta parte me ayuda a limpiar los campos después de guardar y mostrar los datos actualizados en el grid.
                 txtNota.Clear();
-                //dgvCalificacion.DataSource = CalificacionNegocio.Listar();
                 ConfigurarGrid.MostrarCalificaciones(dgvCalificacion, negocio.Listar());
             }
             catch (Exception ex)
@@ -126,7 +125,6 @@ namespace CapaPresentacion
                 if (respuesta == DialogResult.Yes)
                 {
                     negocio.Eliminar(id);
-                    //dgvCalificacion.DataSource = CalificacionNegocio.Listar();
                     ConfigurarGrid.MostrarCalificaciones(dgvCalificacion, negocio.Listar());
                 }
             }
@@ -166,7 +164,6 @@ namespace CapaPresentacion
 
                 negocio.Modificar(calificacion);
                 txtNota.Clear();
-                //dgvCalificacion.DataSource = CalificacionNegocio.Listar();
                 ConfigurarGrid.MostrarCalificaciones(dgvCalificacion, negocio.Listar());
 
             }
@@ -175,43 +172,6 @@ namespace CapaPresentacion
                 MessageBox.Show(ex.Message);
             }
         }
-
-        private void btnConsultar_Click(object sender, EventArgs e)
-        {
-            try
-            {
-                //TODO: Dejan las dos etiquetas vacías ("" es un texto sin caracteres), es decir que
-                //se hace al inicio para borrar el resultado de la consulta anterior.
-                lblPromedio.Text = "";
-                lblCondicion.Text = "";
-
-                //TODO: Leo que estudiante eligio el usuario
-                int idEstudiante = Convert.ToInt32(cboEstudiante.SelectedValue);
-                //TODO: Le pido a negocio sus calificaciones y las pongo en el grid
-                DataTable tabla = negocio.ListarPorEstudiante(idEstudiante);
-                ConfigurarGrid.MostrarCalificaciones(dgvCalificacion, tabla);
-
-                decimal promedio = CalificacionNegocio.CalcularPromedio(tabla);
-                string condicion = CalificacionNegocio.ObtenerCondicion(promedio);
-
-                lblPromedio.Text = "Promedio: " + Math.Round(promedio, 2); //TODO: Uso Math.Round para redondear a dos decimales. C# convierte el número a texto solo
-                lblCondicion.Text = condicion; //TODO: Muestra lo que devolvió ObtenerCondicion
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(ex.Message);
-            }
-        }
-
-       /* private void MostrarCalificaciones(DataTable tabla)
-        {
-            dgvCalificacion.DataSource = tabla;
-
-            dgvCalificacion.Columns["idCalificaciones"].Visible = false;
-            dgvCalificacion.Columns["idEstudiante"].Visible = false;
-
-            dgvCalificacion.Columns["nombreEstudiante"].DisplayIndex = 0;
-        }*/
 
     }
 }
