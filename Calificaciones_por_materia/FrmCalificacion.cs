@@ -16,12 +16,16 @@ namespace CapaPresentacion
             InitializeComponent();
         }
 
+        private readonly CalificacionNegocio negocio = new CalificacionNegocio();
+
+
+
         private void btnListar_Click(object sender, EventArgs e)
         {
             try
             {
                 //dgvCalificacion.DataSource = CalificacionNegocio.Listar();
-                 MostrarCalificaciones(CalificacionNegocio.Listar());
+                 MostrarCalificaciones(negocio.Listar());
             }
             catch (Exception ex)
             {
@@ -48,11 +52,11 @@ namespace CapaPresentacion
             {
                 cboMateria.DisplayMember = "nombreMateria";
                 cboMateria.ValueMember = "idMateria";
-                cboMateria.DataSource = MateriaNegocio.Listar();
+                cboMateria.DataSource =  new MateriaNegocio().Listar();
 
                 cboEstudiante.DisplayMember = "nombreEstudiante";
                 cboEstudiante.ValueMember = "idEstudiante";
-                cboEstudiante.DataSource = EstudianteNegocio.Listar();
+                cboEstudiante.DataSource = new EstudianteNegocio().Listar();
 
 
             }
@@ -93,11 +97,11 @@ namespace CapaPresentacion
                 calificacion.IdMateria = Convert.ToInt32(cboMateria.SelectedValue);
                 calificacion.Nota = nota;
 
-                CalificacionNegocio.Agregar(calificacion); //TODO: Si negocio lanza un throw el método se detiene aquí y salta directo al catch
+                negocio.Agregar(calificacion); //TODO: Si negocio lanza un throw el método se detiene aquí y salta directo al catch
                 //Esta parte me ayuda a limpiar los campos después de guardar y mostrar los datos actualizados en el grid.
                 txtNota.Clear();
                 //dgvCalificacion.DataSource = CalificacionNegocio.Listar();
-                MostrarCalificaciones(CalificacionNegocio.Listar());
+                MostrarCalificaciones(negocio.Listar());
             }
             catch (Exception ex)
             {
@@ -121,9 +125,9 @@ namespace CapaPresentacion
                 DialogResult respuesta = MessageBox.Show("Eliminar este registro?", "Confirmar", MessageBoxButtons.YesNo);
                 if (respuesta == DialogResult.Yes)
                 {
-                    CalificacionNegocio.Eliminar(id);
+                    negocio.Eliminar(id);
                     //dgvCalificacion.DataSource = CalificacionNegocio.Listar();
-                    MostrarCalificaciones(CalificacionNegocio.Listar());
+                    MostrarCalificaciones(negocio.Listar());
                 }
             }
             catch (Exception ex)
@@ -160,10 +164,10 @@ namespace CapaPresentacion
                 calificacion.IdCalificaciones = Convert.ToInt32(dgvCalificacion.CurrentRow.Cells["idCalificaciones"].Value);
                 calificacion.Nota = nota;
 
-                CalificacionNegocio.Modificar(calificacion);
+                negocio.Modificar(calificacion);
                 txtNota.Clear();
                 //dgvCalificacion.DataSource = CalificacionNegocio.Listar();
-                MostrarCalificaciones(CalificacionNegocio.Listar());
+                MostrarCalificaciones(negocio.Listar());
 
             }
             catch (Exception ex)
@@ -184,7 +188,7 @@ namespace CapaPresentacion
                 //TODO: Leo que estudiante eligio el usuario
                 int idEstudiante = Convert.ToInt32(cboEstudiante.SelectedValue);
                 //TODO: Le pido a negocio sus calificaciones y las pongo en el grid
-                DataTable tabla = CalificacionNegocio.ListarPorEstudiante(idEstudiante);
+                DataTable tabla = negocio.ListarPorEstudiante(idEstudiante);
                 //dgvCalificacion.DataSource = tabla;
                 MostrarCalificaciones(tabla);
 

@@ -7,16 +7,16 @@ using System.Data;
 
 namespace CapaNegocio
 {
-    public class CalificacionNegocio
+    public class CalificacionNegocio : IOperacionesCrud<Calificacion>
     {
-        public static DataTable Listar() 
+        public DataTable Listar() 
         {
             DataTable tabla = CalificacionDatos.ListarCalificacion();  //TODO: Pido y guardo 
             AgregarNombres(tabla);                                     // Modifico 
             return tabla;                                              // Devuelvo
         }
 
-        public static DataTable ListarPorEstudiante(int idEstudiante)
+        public DataTable ListarPorEstudiante(int idEstudiante)
         {
             DataTable tabla = CalificacionDatos.ListarPorEstudiante(idEstudiante);
             AgregarNombres(tabla);
@@ -46,7 +46,7 @@ namespace CapaNegocio
             }
         }
 
-        public static void Agregar(Calificacion calificacion) //TODO: Recibo un objeto de tipo Calificacion y aquí lo llamaré calificacion
+        public void Agregar(Calificacion calificacion) //TODO: Recibo un objeto de tipo Calificacion y aquí lo llamaré calificacion
         {
             
             ValidarRango(calificacion.Nota);
@@ -58,12 +58,12 @@ namespace CapaNegocio
             CalificacionDatos.AgregarCalificacion(calificacion.IdEstudiante, calificacion.IdMateria, calificacion.Nota);//TODO: Esta línea es la que realmente inserta en SQL.
         }
 
-        public static void Eliminar(int idCalificaciones) //TODO: Similar a mi metodo de Listar(), solo llama a la capa datos
+        public void Eliminar(int id) //TODO: Similar a mi metodo de Listar(), solo llama a la capa datos
         {
-           CalificacionDatos.EliminarCalificacion(idCalificaciones);
+           CalificacionDatos.EliminarCalificacion(id);
         }
 
-        public static void Modificar(Calificacion calificacion)
+        public void Modificar(Calificacion calificacion)
         {
            
             ValidarRango(calificacion.Nota);
@@ -100,8 +100,6 @@ namespace CapaNegocio
                 return "Reprobado";
             }
         }
-
-
 
     }
 }

@@ -1,7 +1,7 @@
 ﻿using CapaDatos;
 using System;
 using System.Collections.Generic;
-using System.Data;
+using System.Data; //contiene el DataTable
 using System.Text;
 
 namespace CapaNegocio
@@ -34,7 +34,7 @@ namespace CapaNegocio
             }
         }
 
-        public static DataTable Listar() 
+        public DataTable Listar() 
         {
             DataTable tabla = EstudianteDatos.ListarEstudiante();
             tabla.Columns.Add("nombreEstudiante", typeof(string)); //TODO: Agregamos los nombre como string
