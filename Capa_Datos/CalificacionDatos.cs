@@ -94,7 +94,7 @@ namespace CapaDatos
             }
         }
 
-        public static void EliminarCalificacion(int idCalificaciones) 
+        public static void EliminarCalificacion(int idCalificaciones)
         {
             using (var conexion = new SqlConnection(Conexion.Cadena))
             using (var comando = new SqlCommand(
@@ -118,6 +118,35 @@ namespace CapaDatos
                 conexion.Open();
                 comando.ExecuteNonQuery();
             }
+        }
+
+        public static int ContarPorEstudiante(int idEstudiante)
+        {
+            int cantidad;
+            using (var conexion = new SqlConnection(Conexion.Cadena))
+            using (var comando = new SqlCommand(
+                "SELECT COUNT(*) FROM Calificaciones WHERE idEstudiante = @idEstudiante", conexion))
+            
+            {
+                comando.Parameters.AddWithValue("@idEstudiante", idEstudiante);
+                conexion.Open();
+                cantidad = Convert.ToInt32(comando.ExecuteScalar());
+            }
+            return cantidad;
+        }
+
+        public static int ContarPorMateria( int idMateria)
+        {
+            int cantidad;
+            using (var conexion = new SqlConnection(Conexion.Cadena))
+            using (var comando = new SqlCommand(
+                "SELECT COUNT(*) FROM Calificaciones WHERE idMateria = @idMateria", conexion))
+            {
+                comando.Parameters.AddWithValue("@idMateria", idMateria);
+                conexion.Open();
+                cantidad = Convert.ToInt32(comando.ExecuteScalar());
+            }
+            return cantidad;
         }
 
 
