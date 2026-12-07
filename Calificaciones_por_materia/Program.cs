@@ -13,7 +13,7 @@ namespace CapaPresentacion
 			{
 				if (login.ShowDialog() == DialogResult.OK)
 				{
-					Application.Run(new FrmCalificacion());
+					Application.Run(new FrmPrincipal());
 				}
 			}
 		}
