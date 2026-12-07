@@ -1,10 +1,26 @@
-﻿
+﻿using Microsoft.Data.SqlClient;
 
 namespace CapaDatos
 {
-    //TODO: Creo la clase conexion, para que esta viva en una sola parte del codigo y simplemente sea invocada por los metodos.
-    public class Conexion
-    {
-        public const string Cadena = "Server=localhost; Database=CalificacionesPorMateria; Integrated Security=True;TrustServerCertificate=True;";
-    }
+	public class Conexion
+	{
+		public const string Cadena = "Server=localhost; Database=CalificacionesPorMateria; Integrated Security=True;TrustServerCertificate=True;Connect Timeout=5;";
+
+		// Intenta abrir una conexión a SQL Server; si responde devuelve true y si falla devuelve false.
+		public static bool ProbarConexion()
+		{
+			try
+			{
+				using (var conexion = new SqlConnection(Cadena))
+				{
+					conexion.Open();
+					return true;
+				}
+			}
+			catch (Exception)
+			{
+				return false;
+			}
+		}
+	}
 }
