@@ -1,19 +1,21 @@
-using CapaPresentacion;
+using Calificaciones_por_materia;
 
-namespace Calificaciones_por_materia
+namespace CapaPresentacion
 {
-    internal static class Program
-    {
-        /// <summary>
-        ///  The main entry point for the application.
-        /// </summary>
-        [STAThread]
-        static void Main()
-        {
-            // To customize application configuration such as set high DPI settings or default font,
-            // see https://aka.ms/applicationconfiguration.
-            ApplicationConfiguration.Initialize();
-            Application.Run(new FrmCalificacion());
-        }
-    }
+	internal static class Program
+	{
+		[STAThread]
+		static void Main()
+		{
+			ApplicationConfiguration.Initialize();
+
+			using (var login = new FrmLogin())
+			{
+				if (login.ShowDialog() == DialogResult.OK)
+				{
+					Application.Run(new FrmCalificacion());
+				}
+			}
+		}
+	}
 }
