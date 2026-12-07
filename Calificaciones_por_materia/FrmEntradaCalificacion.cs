@@ -101,6 +101,7 @@ namespace CapaPresentacion
                 //Esta parte me ayuda a limpiar los campos después de guardar y mostrar los datos actualizados en el grid.
                 txtNota.Clear();
                 ConfigurarGrid.MostrarCalificaciones(dgvCalificacion, negocio.Listar());
+                LimpiarCampos();
             }
             catch (Exception ex)
             {
