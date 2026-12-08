@@ -6,12 +6,12 @@ using System.Text;
 
 namespace CapaNegocio
 {
-    public class EstudianteNegocio
+    public class EstudianteNegocio : IOperacionesCrud<Estudiante>
     {
         //TODO: Para poder guardar los nombres de los estudiantes en C# tome la via mas entendible
         //para mi, en este caso cree el diccionario de los nombres como campo de mi
         //clase EstudianteNegocio, para luego obtener los nombres mediante metodos
-        
+
         private static Dictionary<int, string> nombres = new Dictionary<int, string> //TODO: Creo el diccionario, el cual espera int para el id y string para el nombre
            {
                {1,"Freddo Goddofredo" },
@@ -34,19 +34,58 @@ namespace CapaNegocio
             }
         }
 
-        public DataTable Listar() 
+        public DataTable Listar()
         {
-            DataTable tabla = EstudianteDatos.ListarEstudiante();
-            tabla.Columns.Add("nombreEstudiante", typeof(string)); //TODO: Agregamos los nombre como string
+            return EstudianteDatos.ListarEstudiante();
+        }
+        private void ValidarDatos(Estudiante estudiante)
+        {
+            estudiante.NombreEstudiante = estudiante.NombreEstudiante.Trim();
+            estudiante.Matricula = estudiante.Matricula.Trim();
 
-            foreach (DataRow fila in tabla.Rows) //TODO: Establecemos el foreach para que cada final pueda ir asociando los nombres de
-                                                 // los estudiantes con sus Ids
+            if (string.IsNullOrWhiteSpace(estudiante.NombreEstudiante))
             {
-                int id = Convert.ToInt32(fila["idEstudiante"]);
-
-                fila["nombreEstudiante"] = ObtenerNombre(id);
+                throw new Exception("El nombre del estudiante es obligatorio.");
             }
-            return tabla;
+
+            if (string.IsNullOrWhiteSpace(estudiante.Matricula))
+            {
+                throw new Exception("La matricula es obligatoria.");
+            }
+
+            if (EstudianteDatos.ExisteMatricula(estudiante.Matricula, estudiante.IdEstudiante))
+            {
+                throw new Exception("Ya existe un estudiante con esa matricula.");
+            }
+        }
+
+        public void Agregar(Estudiante estudiante)
+        {
+            ValidarDatos(estudiante);
+
+            EstudianteDatos.AgregarEstudiante(
+                estudiante.NombreEstudiante,
+                estudiante.Matricula);
+        }
+
+        public void Modificar(Estudiante estudiante)
+        {
+            ValidarDatos(estudiante);
+
+            EstudianteDatos.ModificarEstudiante(
+                estudiante.IdEstudiante,
+                estudiante.NombreEstudiante,
+                estudiante.Matricula);
+        }
+
+        public void Eliminar(int idEstudiante)
+        {
+            if (CalificacionDatos.ContarPorEstudiante(idEstudiante) > 0)
+            {
+                throw new Exception("No se puede eliminar: el estudiante tiene calificaciones.");
+            }
+
+            EstudianteDatos.EliminarEstudiante(idEstudiante);
         }
     }
 }
