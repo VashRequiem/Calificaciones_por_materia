@@ -18,9 +18,10 @@ namespace CapaDatos
                                                                       //libre de inmediato para que el programa la pueda utilizar
                                                                       //y asi evitar que se acumulen conexiones de sql inecesariamente,
                                                                       //lo cual me daria error “Timeout expired... max pool size was reached” o algo similar
-            using (var comando = new SqlCommand(@"SELECT c.idCalificaciones,c.idEstudiante, m.nombreMateria, c.nota
+            using (var comando = new SqlCommand(@"SELECT c.idCalificaciones, c.idEstudiante,e.nombre AS nombreEstudiante, m.nombreMateria, m.creditos,  c.nota
                                                   FROM Calificaciones c
-                                                  INNER JOIN Materia m ON c.idMateria = m.idMateria", conexion))
+                                                  INNER JOIN Materia m ON c.idMateria = m.idMateria
+                                                  INNER JOIN Estudiante e ON c.idEstudiante = e.idEstudiante", conexion))
             using (var adaptador = new SqlDataAdapter(comando))
 
             {
@@ -34,8 +35,10 @@ namespace CapaDatos
         {
             var tabla = new DataTable();
             using (var conexion = new SqlConnection(Conexion.Cadena))
-            using (var comando = new SqlCommand(@"SELECT c.idCalificaciones,c.idEstudiante, m.nombreMateria, c.nota 
-                                                FROM Calificaciones c INNER JOIN Materia m ON c.idMateria = m.idMateria 
+            using (var comando = new SqlCommand(@"SELECT c.idCalificaciones, c.idEstudiante,e.nombre AS nombreEstudiante, m.nombreMateria, m.creditos,  c.nota
+                                                FROM Calificaciones c
+                                                INNER JOIN Materia m ON c.idMateria = m.idMateria
+                                                INNER JOIN Estudiante e ON c.idEstudiante = e.idEstudiante
                                                 WHERE c.idEstudiante = @idEstudiante", conexion))
             using (var adaptador = new SqlDataAdapter(comando)) //TODO: Con el adaptador no necesito utilizar conexion.Open()
             {
