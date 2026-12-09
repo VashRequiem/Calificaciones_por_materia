@@ -64,14 +64,13 @@ namespace CapaPresentacion
 
 		private void mnuEntradaEstudiantes_Click(object sender, EventArgs e)
 		{
-			// TODO: AbrirDialogo(new FrmEntradaEstudiante());
-		}
+            AbrirDialogo(new FrmEntradaEstudiante());
+        }
 
 		private void mnuEntradaMaterias_Click(object sender, EventArgs e)
 		{
-            // TODO: Conectar FrmEntradaMateria cuando se integre su PR.
-            AbrirDialogo(new FrmConsultaMateria());
-		}
+            AbrirDialogo(new FrmEntradaMateria());
+        }
 
 		private void mnuEntradaCalificaciones_Click(object sender, EventArgs e)
 		{
