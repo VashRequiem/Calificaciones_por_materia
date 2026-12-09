@@ -1,4 +1,4 @@
-﻿using Calificaciones_por_materia;
+﻿#nullable enable
 using CapaNegocio;
 
 namespace CapaPresentacion
@@ -69,7 +69,8 @@ namespace CapaPresentacion
 
 		private void mnuEntradaMaterias_Click(object sender, EventArgs e)
 		{
-			AbrirDialogo(new FrmMateria());
+            // TODO: Conectar FrmEntradaMateria cuando se integre su PR.
+            AbrirDialogo(new FrmConsultaMateria());
 		}
 
 		private void mnuEntradaCalificaciones_Click(object sender, EventArgs e)
@@ -79,13 +80,13 @@ namespace CapaPresentacion
 
 		private void mnuConsultaEstudiantes_Click(object sender, EventArgs e)
 		{
-			// TODO: AbrirDialogo(new FrmConsultaEstudiante());
-		}
+            AbrirDialogo(new FrmConsultaEstudiante());
+        }
 
 		private void mnuConsultaMaterias_Click(object sender, EventArgs e)
 		{
-			// TODO: AbrirDialogo(new FrmConsultaMateria());
-		}
+            AbrirDialogo(new FrmConsultaMateria());
+        }
 
 		private void mnuConsultaCalificaciones_Click(object sender, EventArgs e)
 		{

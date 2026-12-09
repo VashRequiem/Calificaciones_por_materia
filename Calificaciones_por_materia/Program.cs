@@ -1,5 +1,4 @@
-using Calificaciones_por_materia;
-
+#nullable enable
 namespace CapaPresentacion
 {
 	internal static class Program
