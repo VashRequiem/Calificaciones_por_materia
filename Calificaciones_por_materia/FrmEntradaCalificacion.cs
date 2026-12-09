@@ -9,7 +9,7 @@ using System.Windows.Forms;
 
 namespace CapaPresentacion
 {
-    public partial class FrmEntradaCalificacion : Form
+    public partial class FrmEntradaCalificacion : FrmEntradaBase
     {
         public FrmEntradaCalificacion()
         {
@@ -25,7 +25,7 @@ namespace CapaPresentacion
             try
             {
                 //dgvCalificacion.DataSource = CalificacionNegocio.Listar();
-                 ConfigurarGrid.MostrarCalificaciones(dgvCalificacion, negocio.Listar());
+                ConfigurarGrid.MostrarCalificaciones(dgvCalificacion, negocio.Listar());
             }
             catch (Exception ex)
             {
@@ -52,7 +52,7 @@ namespace CapaPresentacion
             {
                 cboMateria.DisplayMember = "nombreMateria";
                 cboMateria.ValueMember = "idMateria";
-                cboMateria.DataSource =  new MateriaNegocio().Listar();
+                cboMateria.DataSource = new MateriaNegocio().Listar();
 
                 cboEstudiante.DisplayMember = "nombreEstudiante";
                 cboEstudiante.ValueMember = "idEstudiante";
@@ -101,6 +101,7 @@ namespace CapaPresentacion
                 //Esta parte me ayuda a limpiar los campos después de guardar y mostrar los datos actualizados en el grid.
                 txtNota.Clear();
                 ConfigurarGrid.MostrarCalificaciones(dgvCalificacion, negocio.Listar());
+                LimpiarCampos();
             }
             catch (Exception ex)
             {
@@ -173,5 +174,44 @@ namespace CapaPresentacion
             }
         }
 
+        protected override void DeshabilitarCampos()
+        {
+            cboEstudiante.Enabled = false;
+            cboMateria.Enabled = false;
+            txtNota.Enabled = false;
+            btnAgregar.Enabled = false;
+            btnModificar.Enabled = false;
+            btnEliminar.Enabled = false;
+        }
+
+        protected override void HabilitarCampos()
+        {
+            cboEstudiante.Enabled = true;
+            cboMateria.Enabled = true;
+            txtNota.Enabled = true;
+            btnAgregar.Enabled = true;
+            btnModificar.Enabled = true;
+            btnEliminar.Enabled = true;
+        }
+
+        protected override void LimpiarCampos()
+        {
+            txtNota.Clear();
+
+            //Al llamar el metodo, tambien reseteara los combobox
+            if (cboEstudiante.Items.Count > 0)
+            {
+                cboEstudiante.SelectedIndex = 0;
+            }
+            if (cboMateria.Items.Count > 0)
+            {
+                cboMateria.SelectedIndex = 0;
+            }
+        }
+
+        private void btnHabilitar_Click(object sender, EventArgs e)
+        {
+            CambiarModo(true);
+        }
     }
 }
