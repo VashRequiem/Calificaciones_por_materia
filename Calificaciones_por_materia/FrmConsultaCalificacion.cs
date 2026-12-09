@@ -58,5 +58,26 @@ namespace CapaPresentacion
                 MessageBox.Show("No se pudieron cargar los datos: " + ex.Message);
             }
         }
+
+        private void dgvCalificacion_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e) //sender: quien dispara el evento
+        {
+            foreach (DataGridViewRow fila in dgvCalificacion.Rows) 
+            {
+                //TODO: lee la nota, fila.Cells["nota"] es la celda de esa fila en la columna llamada nota Y
+                //Value devuelve el object del grid y se convierte a decimal para que la nota sea del tipo que requiere EstaAprobado
+                decimal nota = Convert.ToDecimal(fila.Cells["nota"].Value);
+
+                if (CalificacionNegocio.EstaAprobado(nota)) //Llama a negocio con la nota y utiliza EstaAprobado para luego pintar del color correcto
+                {
+                    fila.DefaultCellStyle.BackColor = Tema.Aprobado; //Pinta la fila acorde al color correspondiente, DefaultCellStile es el estilo base de la fila
+                }
+                else
+                {
+                    fila.DefaultCellStyle.BackColor = Tema.Reprobado;
+                }
+
+                fila.DefaultCellStyle.ForeColor = Tema.Texto; //El color de texto que tenemos en nuestro Tema
+            }
+        }
     }
 }

@@ -40,29 +40,26 @@
             // lblCondicion
             // 
             lblCondicion.AutoSize = true;
-            lblCondicion.Location = new Point(733, 203);
-            lblCondicion.Margin = new Padding(4, 0, 4, 0);
+            lblCondicion.Location = new Point(513, 122);
             lblCondicion.Name = "lblCondicion";
-            lblCondicion.Size = new Size(92, 25);
+            lblCondicion.Size = new Size(62, 15);
             lblCondicion.TabIndex = 16;
             lblCondicion.Text = "Condicion";
             // 
             // lblPromedio
             // 
             lblPromedio.AutoSize = true;
-            lblPromedio.Location = new Point(733, 178);
-            lblPromedio.Margin = new Padding(4, 0, 4, 0);
+            lblPromedio.Location = new Point(513, 107);
             lblPromedio.Name = "lblPromedio";
-            lblPromedio.Size = new Size(90, 25);
+            lblPromedio.Size = new Size(59, 15);
             lblPromedio.TabIndex = 15;
             lblPromedio.Text = "Promedio";
             // 
             // btnConsultar
             // 
-            btnConsultar.Location = new Point(714, 127);
-            btnConsultar.Margin = new Padding(4, 5, 4, 5);
+            btnConsultar.Location = new Point(500, 76);
             btnConsultar.Name = "btnConsultar";
-            btnConsultar.Size = new Size(123, 38);
+            btnConsultar.Size = new Size(86, 23);
             btnConsultar.TabIndex = 14;
             btnConsultar.Text = "Consultar";
             btnConsultar.UseVisualStyleBackColor = true;
@@ -71,44 +68,43 @@
             // cboEstudiante
             // 
             cboEstudiante.FormattingEnabled = true;
-            cboEstudiante.Location = new Point(74, 137);
-            cboEstudiante.Margin = new Padding(4, 5, 4, 5);
+            cboEstudiante.Location = new Point(52, 82);
             cboEstudiante.Name = "cboEstudiante";
-            cboEstudiante.Size = new Size(171, 33);
+            cboEstudiante.Size = new Size(121, 23);
             cboEstudiante.TabIndex = 13;
             // 
             // dgvCalificacion
             // 
             dgvCalificacion.BackgroundColor = Color.Linen;
             dgvCalificacion.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvCalificacion.Location = new Point(42, 343);
-            dgvCalificacion.Margin = new Padding(4, 5, 4, 5);
+            dgvCalificacion.Location = new Point(29, 206);
             dgvCalificacion.Name = "dgvCalificacion";
             dgvCalificacion.RowHeadersWidth = 62;
-            dgvCalificacion.Size = new Size(847, 333);
+            dgvCalificacion.Size = new Size(593, 200);
             dgvCalificacion.TabIndex = 12;
+            dgvCalificacion.DataBindingComplete += dgvCalificacion_DataBindingComplete;
             // 
             // lblEstudiante
             // 
             lblEstudiante.AutoSize = true;
-            lblEstudiante.Location = new Point(74, 107);
-            lblEstudiante.Margin = new Padding(4, 0, 4, 0);
+            lblEstudiante.Location = new Point(52, 64);
             lblEstudiante.Name = "lblEstudiante";
-            lblEstudiante.Size = new Size(94, 25);
+            lblEstudiante.Size = new Size(62, 15);
             lblEstudiante.TabIndex = 17;
             lblEstudiante.Text = "Estudiante";
             // 
             // FrmConsultaCalificacion
             // 
-            AutoScaleDimensions = new SizeF(10F, 25F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(981, 894);
+            ClientSize = new Size(687, 536);
             Controls.Add(lblEstudiante);
             Controls.Add(lblCondicion);
             Controls.Add(lblPromedio);
             Controls.Add(btnConsultar);
             Controls.Add(cboEstudiante);
             Controls.Add(dgvCalificacion);
+            Margin = new Padding(2, 2, 2, 2);
             Name = "FrmConsultaCalificacion";
             Text = "Consulta de calificaciones";
             Load += FrmConsultaCalificacion_Load;
