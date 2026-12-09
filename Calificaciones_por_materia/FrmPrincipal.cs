@@ -1,4 +1,5 @@
-﻿using CapaNegocio;
+﻿using Calificaciones_por_materia;
+using CapaNegocio;
 
 namespace CapaPresentacion
 {
@@ -68,7 +69,7 @@ namespace CapaPresentacion
 
 		private void mnuEntradaMaterias_Click(object sender, EventArgs e)
 		{
-			// TODO: AbrirDialogo(new FrmEntradaMateria());
+			AbrirDialogo(new FrmMateria());
 		}
 
 		private void mnuEntradaCalificaciones_Click(object sender, EventArgs e)
@@ -93,7 +94,7 @@ namespace CapaPresentacion
 
 		private void mnuSistemaAcercaDe_Click(object sender, EventArgs e)
 		{
-			// TODO: AbrirDialogo(new FrmAcercaDe());
+			AbrirDialogo(new FrmAcercaDe());
 		}
 	}
 }
