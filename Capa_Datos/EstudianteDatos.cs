@@ -12,7 +12,7 @@ namespace CapaDatos
         {
             var tabla = new DataTable();
             using (var conexion = new SqlConnection(Conexion.Cadena))
-            using (var comando = new SqlCommand("SELECT idEstudiante FROM Estudiante", conexion))
+            using (var comando = new SqlCommand("SELECT idEstudiante, nombre AS nombreEstudiante, matricula FROM Estudiante", conexion))
             using (var adaptador = new SqlDataAdapter(comando))
             {
                 adaptador.Fill(tabla);
