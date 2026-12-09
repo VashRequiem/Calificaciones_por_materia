@@ -1,17 +1,27 @@
 ﻿using System;
+using System.Drawing;
 using System.Windows.Forms;
 using CapaNegocio;
 
 namespace CapaPresentacion
 {
-    public partial class FrmEntradaEstudiante : Form
+    public partial class FrmEntradaEstudiante : FrmEntradaBase
     {
         private readonly EstudianteNegocio negocio = new EstudianteNegocio();
+        private readonly Button btnHabilitar = new Button();
 
         public FrmEntradaEstudiante()
         {
             InitializeComponent();
 
+            btnHabilitar.Name = "btnHabilitar";
+            btnHabilitar.Text = "Habilitar";
+            btnHabilitar.Location = new Point(40, 55);
+            btnHabilitar.Size = new Size(186, 37);
+            btnHabilitar.UseVisualStyleBackColor = true;
+            Controls.Add(btnHabilitar);
+
+            btnHabilitar.Click += btnHabilitar_Click;
             btnAgregar.Click += btnAgregar_Click;
             btnModificar.Click += btnModificar_Click;
             btnEliminar.Click += btnEliminar_Click;
@@ -23,22 +33,36 @@ namespace CapaPresentacion
             dgvEstudiante.ReadOnly = true;
             dgvEstudiante.MultiSelect = false;
             dgvEstudiante.AllowUserToAddRows = false;
-            dgvEstudiante.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvEstudiante.AllowUserToDeleteRows = false;
+            dgvEstudiante.SelectionMode =
+                DataGridViewSelectionMode.FullRowSelect;
         }
 
-        private void CargarEstudiantes()
+        protected override void HabilitarCampos()
         {
-            dgvEstudiante.DataSource = negocio.Listar();
+            txtNombre.Enabled = true;
+            txtMatricula.Enabled = true;
 
-            if (dgvEstudiante.Columns["idEstudiante"] is DataGridViewColumn columna)
-            {
-                columna.Visible = false;
-            }
+            btnAgregar.Enabled = true;
+            btnModificar.Enabled = true;
+            btnEliminar.Enabled = true;
+            btnHabilitar.Enabled = false;
 
-            dgvEstudiante.ClearSelection();
+            txtNombre.Focus();
         }
 
-        private void LimpiarCampos()
+        protected override void DeshabilitarCampos()
+        {
+            txtNombre.Enabled = false;
+            txtMatricula.Enabled = false;
+
+            btnAgregar.Enabled = false;
+            btnModificar.Enabled = false;
+            btnEliminar.Enabled = false;
+            btnHabilitar.Enabled = true;
+        }
+
+        protected override void LimpiarCampos()
         {
             txtNombre.Clear();
             txtMatricula.Clear();
@@ -46,7 +70,26 @@ namespace CapaPresentacion
             txtNombre.Focus();
         }
 
-        private void FrmEntradaEstudiante_Load(object? sender, EventArgs e)
+        private void btnHabilitar_Click(object? sender, EventArgs e)
+        {
+            CambiarModo(true);
+        }
+
+        private void CargarEstudiantes()
+        {
+            dgvEstudiante.DataSource = negocio.Listar();
+
+            if (dgvEstudiante.Columns["idEstudiante"]
+                is DataGridViewColumn columna)
+            {
+                columna.Visible = false;
+            }
+
+            dgvEstudiante.ClearSelection();
+        }
+
+        private void FrmEntradaEstudiante_Load(
+            object? sender, EventArgs e)
         {
             try
             {
@@ -93,7 +136,8 @@ namespace CapaPresentacion
                 Estudiante estudiante = new Estudiante();
 
                 estudiante.IdEstudiante = Convert.ToInt32(
-                    dgvEstudiante.SelectedRows[0].Cells["idEstudiante"].Value);
+                    dgvEstudiante.SelectedRows[0]
+                    .Cells["idEstudiante"].Value);
 
                 estudiante.NombreEstudiante = txtNombre.Text;
                 estudiante.Matricula = txtMatricula.Text;
@@ -122,11 +166,12 @@ namespace CapaPresentacion
                 }
 
                 int idEstudiante = Convert.ToInt32(
-                    dgvEstudiante.SelectedRows[0].Cells["idEstudiante"].Value);
+                    dgvEstudiante.SelectedRows[0]
+                    .Cells["idEstudiante"].Value);
 
                 DialogResult respuesta = MessageBox.Show(
                     "¿Desea eliminar este estudiante?",
-                    "Confirmar eliminacion",
+                    "Confirmar eliminación",
                     MessageBoxButtons.YesNo,
                     MessageBoxIcon.Question);
 
@@ -151,7 +196,8 @@ namespace CapaPresentacion
         {
             if (e.RowIndex >= 0)
             {
-                DataGridViewRow fila = dgvEstudiante.Rows[e.RowIndex];
+                DataGridViewRow fila =
+                    dgvEstudiante.Rows[e.RowIndex];
 
                 txtNombre.Text = Convert.ToString(
                     fila.Cells["nombreEstudiante"].Value);
