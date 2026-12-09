@@ -1,10 +1,21 @@
 ﻿namespace CapaNegocio
 {
-    public class Materia
+    public class Materia : EntidadBase
     {
         public int IdMateria { get; set; }
-        public string NombreMateria { get; set; } = "";  //TODO: Puse las comillas para quitar la advertencia de que necesita un valor not null
+
+        public string NombreMateria { get; set; } = "";
+
         public int Creditos { get; set; }
 
+        public override string ObtenerResumen()
+        {
+            return NombreMateria + " - " + Creditos + " creditos";
+        }
+
+        public override string ObtenerEtiqueta()
+        {
+            return NombreMateria;
+        }
     }
 }
