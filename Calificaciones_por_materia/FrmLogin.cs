@@ -15,7 +15,7 @@ namespace CapaPresentacion
 		private void AplicarTema()
 		{
 			this.BackColor = Tema.Fondo;
-			btnIngresar.BackColor = Tema.Primario;
+			btnIngresar.BackColor = Tema.Encabezado;
 			btnIngresar.ForeColor = Color.White;
 			btnIngresar.FlatStyle = FlatStyle.Flat;
 			btnIngresar.FlatAppearance.BorderSize = 0;
