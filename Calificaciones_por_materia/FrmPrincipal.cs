@@ -9,6 +9,8 @@ namespace CapaPresentacion
 		{
 			InitializeComponent();
 			BackColor = Tema.Fondo;
+			picLogo.Image = Properties.Resources.Logo;
+			lblLogo.Visible = false;
 		}
 
 		private void FrmPrincipal_Shown(object sender, EventArgs e)
