@@ -64,12 +64,12 @@ namespace CapaPresentacion
 
 		private void mnuEntradaEstudiantes_Click(object sender, EventArgs e)
 		{
-			// TODO: AbrirDialogo(new FrmEntradaEstudiante());
+			AbrirDialogo(new FrmEntradaEstudiante());
 		}
 
 		private void mnuEntradaMaterias_Click(object sender, EventArgs e)
 		{
-			AbrirDialogo(new FrmMateria());
+			AbrirDialogo(new FrmEntradaMateria());
 		}
 
 		private void mnuEntradaCalificaciones_Click(object sender, EventArgs e)
@@ -79,12 +79,12 @@ namespace CapaPresentacion
 
 		private void mnuConsultaEstudiantes_Click(object sender, EventArgs e)
 		{
-			// TODO: AbrirDialogo(new FrmConsultaEstudiante());
+			MessageBox.Show("Esta consulta aún no está disponible.", "Información");
 		}
 
 		private void mnuConsultaMaterias_Click(object sender, EventArgs e)
 		{
-			// TODO: AbrirDialogo(new FrmConsultaMateria());
+			MessageBox.Show("Esta consulta aún no está disponible.", "Información");
 		}
 
 		private void mnuConsultaCalificaciones_Click(object sender, EventArgs e)
