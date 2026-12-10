@@ -9,6 +9,8 @@ namespace CapaPresentacion
 		{
 			InitializeComponent();
 			BackColor = Tema.Fondo;
+			picLogo.Image = Properties.Resources.Logo;
+			lblLogo.Visible = false;
 		}
 
 		private void FrmPrincipal_Shown(object sender, EventArgs e)
@@ -54,7 +56,8 @@ namespace CapaPresentacion
 				using (formulario)
 				{
 					formulario.ShowDialog(this);
-				}
+				
+			}
 			}
 			catch (Exception ex)
 			{
@@ -64,12 +67,12 @@ namespace CapaPresentacion
 
 		private void mnuEntradaEstudiantes_Click(object sender, EventArgs e)
 		{
-			// TODO: AbrirDialogo(new FrmEntradaEstudiante());
+			AbrirDialogo(new FrmEntradaEstudiante());
 		}
 
 		private void mnuEntradaMaterias_Click(object sender, EventArgs e)
 		{
-			AbrirDialogo(new FrmMateria());
+			AbrirDialogo(new FrmEntradaMateria());
 		}
 
 		private void mnuEntradaCalificaciones_Click(object sender, EventArgs e)
@@ -79,12 +82,14 @@ namespace CapaPresentacion
 
 		private void mnuConsultaEstudiantes_Click(object sender, EventArgs e)
 		{
-			// TODO: AbrirDialogo(new FrmConsultaEstudiante());
+			// TODO: abrir FrmConsultaEstudiante cuando exista
+			MessageBox.Show("Esta consulta aún no está disponible.", "Información");
 		}
 
 		private void mnuConsultaMaterias_Click(object sender, EventArgs e)
-		{
-			// TODO: AbrirDialogo(new FrmConsultaMateria());
+		{    
+		// TODO: abrir FrmConsultaMateria cuando exista
+			MessageBox.Show("Esta consulta aún no está disponible.", "Información");
 		}
 
 		private void mnuConsultaCalificaciones_Click(object sender, EventArgs e)
