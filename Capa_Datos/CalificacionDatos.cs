@@ -10,6 +10,10 @@ namespace CapaDatos
     {
         //TODO: Los datatale me permiten tomar los datos de sql y llamarlos para que se muestren en los respectivos forms
         //Un DataTable es una tabla en memoria, y el método la devuelve hacia arriba para que el negocio y el formulario la muestren.
+
+        // Un INNER JOIN trae en UNA sola consulta el nombre del estudiante y de la
+        // materia junto a cada nota asi la capa de negocio no tiene que buscar
+        // los nombres uno por uno a partir de los ids.
         public static DataTable ListarCalificacion()
         {
             var tabla = new DataTable();
@@ -35,6 +39,7 @@ namespace CapaDatos
         {
             var tabla = new DataTable();
             using (var conexion = new SqlConnection(Conexion.Cadena))
+                                                                                                  // AS nombreEstudiante renombra la columna para que el grid la encuentre
             using (var comando = new SqlCommand(@"SELECT c.idCalificaciones, c.idEstudiante,e.nombre AS nombreEstudiante, m.nombreMateria, m.creditos,  c.nota
                                                 FROM Calificaciones c
                                                 INNER JOIN Materia m ON c.idMateria = m.idMateria
@@ -122,7 +127,9 @@ namespace CapaDatos
                 comando.ExecuteNonQuery();
             }
         }
-
+        // Cuenta cuantas calificaciones tiene un estudiante, lo usa EstudianteNegocio
+        // para impedir borrar un estudiante que todavia tiene notas registradas
+        // COUNT(*) devuelve un solo valor, por eso se usa ExecuteScalar
         public static int ContarPorEstudiante(int idEstudiante)
         {
             int cantidad;
@@ -138,6 +145,8 @@ namespace CapaDatos
             return cantidad;
         }
 
+        // Igual que el anterior pero por materia, MateriaNegocio lo usa para no
+        // eliminar una materia que ya tiene calificaciones
         public static int ContarPorMateria( int idMateria)
         {
             int cantidad;

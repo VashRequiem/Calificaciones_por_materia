@@ -7,6 +7,8 @@ namespace CapaPresentacion
 {
     // TODO: Configuracion del grid de calificaciones compartida por FrmEntradaCalificacion
     // y FrmConsultaCalificacion. Asi la presentacion del grid se cambia en un solo lugar
+    // static: no hace falta crear objetos, se llama directamente
+    // internal: solo se puede usar dentro de este proyecto (la capa de presentacion)
     internal static class ConfigurarGrid
     {
         // TODO: Recibe el grid como parametro (y ya no usa dgvCalificacion directo) porque cada
@@ -17,7 +19,8 @@ namespace CapaPresentacion
             //reparte el ancho del grid entre las columnas visibles, para
             //que el nombre no se corte
             grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            //evita que la fila vacía de “nueva fila” se pinte de rosa en el semáforo.
+            //evita que la fila vacía de “nueva fila” se pinte de rosa en el semáforo,
+            //el color del semáforo se aplica en FrmConsultaCalificacion (DataBindingComplete).
             grid.AllowUserToAddRows = false;
             // TODO: Los ids se necesitan para modificar y eliminar pero no se muestran al usuario.
             // Los nombres de columna deben coincidir con los alias del SELECT en CalificacionDatos.

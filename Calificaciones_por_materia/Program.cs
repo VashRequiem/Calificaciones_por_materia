@@ -8,13 +8,7 @@ namespace CapaPresentacion
 		{
 			ApplicationConfiguration.Initialize();
 
-			using (var login = new FrmLogin())
-			{
-				if (login.ShowDialog() == DialogResult.OK)
-				{
-					Application.Run(new FrmPrincipal());
-				}
-			}
+			Application.Run(new FrmPrincipal());
 		}
 	}
 }

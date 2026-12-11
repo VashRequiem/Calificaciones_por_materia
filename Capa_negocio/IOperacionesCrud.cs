@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
-using System.Data; //TODO: Este es necesrio dado que usamos DataTable
+using System.Data; //TODO: Este es necesrio dado que Listar devuelve un DataTable 
 
 namespace CapaNegocio
 {
@@ -10,10 +10,11 @@ namespace CapaNegocio
     {
         // En una interfaz todo es public por defecto,
         // aca solo estan las firmas de la interfaz.
-        DataTable Listar(); 
-        void Agregar( T entidad);   //tanto Agregar como modificar
-                                    //reciben a la entidad completa, si Negocio recibe
-                                    //un estudiante con nombre y matricula, valida y llama a datos 
+        DataTable Listar();
+        //tanto Agregar como modificar
+        //reciben a la entidad completa, si Negocio recibe
+        //un estudiante con nombre y matricula, valida y llama a datos
+        void Agregar( T entidad);
         void Modificar(T entidad);
         void Eliminar( int id); // Para borrar solo hace falta el ID
     }
