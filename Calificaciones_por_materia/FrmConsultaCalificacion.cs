@@ -22,6 +22,9 @@ namespace CapaPresentacion
             {
                 //TODO: Dejan las dos etiquetas vacías ("" es un texto sin caracteres), es decir que
                 //se hace al inicio para borrar el resultado de la consulta anterior.
+                // Se borran las etiquetas primero si la consulta falla o el estudiante no tiene
+                // notas, CalcularPromedio lanza una excepcion, el codigo salta al catch y estas
+                // lineas ya no se ejecutan; asi no queda el resultado del estudiante anterior.
                 lblPromedio.Text = "";
                 lblCondicion.Text = "";
 
@@ -59,6 +62,7 @@ namespace CapaPresentacion
             }
         }
 
+        // DataBindingComplete se dispara cada vez que el grid termina de cargar o reordenar datos, por eso los colores se reaplican solos
         private void dgvCalificacion_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e) //sender: quien dispara el evento
         {
             foreach (DataGridViewRow fila in dgvCalificacion.Rows) 
@@ -69,7 +73,7 @@ namespace CapaPresentacion
 
                 if (CalificacionNegocio.EstaAprobado(nota)) //Llama a negocio con la nota y utiliza EstaAprobado para luego pintar del color correcto
                 {
-                    fila.DefaultCellStyle.BackColor = Tema.Aprobado; //Pinta la fila acorde al color correspondiente, DefaultCellStile es el estilo base de la fila
+                    fila.DefaultCellStyle.BackColor = Tema.Aprobado; //Pinta la fila acorde al color correspondiente, DefaultCellStyle es el estilo base de la fila
                 }
                 else
                 {
