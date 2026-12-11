@@ -33,9 +33,8 @@ namespace CapaNegocio
         {
             if (nota < 0 || nota > 100)
             {
-                throw new Exception("Las calificaciones debe estar entre 0 y 100.");//TODO: Respecto al throw: Al ejecutarse, el método se detiene ahí mismo,
-                                                                                    //las líneas de abajo no se ejecutan (Bueno, como refactorize
-                                                                                    //ya no hay nada debajo, dejo esto a modo de nota personal)
+                throw new Exception("Las calificaciones debe estar entre 0 y 100.");//TODO: Respecto al throw: Al ejecutarse, el método se detiene ahí mismo
+                                                                                    
             }
         }
 
@@ -84,7 +83,7 @@ namespace CapaNegocio
 
         public static string ObtenerCondicion(decimal promedio)
         {
-            //if (promedio >= 70)
+            
             if (EstaAprobado(promedio))
             {
                 return "Aprobado";
