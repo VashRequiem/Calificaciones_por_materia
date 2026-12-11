@@ -62,15 +62,24 @@ namespace CapaPresentacion
                 return;
 
             string texto = EscaparFiltro(txtBuscar.Text.Trim());
-            // LIKE con % a ambos lados busca coincidencias parciales.
-            // Una expresión vacía restaura todas las filas.
-            tabla.DefaultView.RowFilter = texto.Length == 0
-                ? string.Empty
-                : $"nombreEstudiante LIKE '%{texto}%' OR matricula LIKE '%{texto}%'";
+
+            // Si la búsqueda está vacía, mostramos todos los estudiantes.
+            if (texto.Length == 0)
+            {
+                tabla.DefaultView.RowFilter = string.Empty;
+            }
+            else
+            {
+                // Busca coincidencias por nombre o matrícula.
+                tabla.DefaultView.RowFilter =
+                    $"nombreEstudiante LIKE '%{texto}%' OR matricula LIKE '%{texto}%'";
+            }
         }
 
         // RowFilter usa una expresión propia de DataTable, no una consulta SQL.
         // Escapamos apóstrofes y comodines para buscar texto literal.
+        // TODO: Unificar EscaparFiltro en una clase auxiliar
+        // para reutilizarlo en los formularios de consulta.
         private static string EscaparFiltro(string texto)
         {
             var resultado = new StringBuilder();
