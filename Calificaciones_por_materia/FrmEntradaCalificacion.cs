@@ -9,6 +9,10 @@ using System.Windows.Forms;
 
 namespace CapaPresentacion
 {
+    // El formulario de entrada de calificaciones hereda de FrmEntradaBase que trae
+    // el boton Habilitar y el metodo CambiarModo(). Cuando se llama a
+    // CambiarModo(true/false) la base ejecuta HabilitarCampos /
+    // DeshabilitarCampos y cada formulario hijo decide que controles bloquea en los override
     public partial class FrmEntradaCalificacion : FrmEntradaBase
     {
         public FrmEntradaCalificacion()
@@ -101,8 +105,7 @@ namespace CapaPresentacion
                 //Esta parte me ayuda a limpiar los campos después de guardar y mostrar los datos actualizados en el grid.
 
                 //TODO: De momento muestra los Ids, luego hacer que muestre nombres
-                MessageBox.Show("Se agrego: " + calificacion.ObtenerResumen()); // Muestra la frase armada por el override de Calificacion (polimorfismo).
-                txtNota.Clear();
+                MessageBox.Show("Se agrego: " + calificacion.ObtenerResumen()); // Muestra la frase armada por el override de Calificacion
                 ConfigurarGrid.MostrarCalificaciones(dgvCalificacion, negocio.Listar());
                 LimpiarCampos();
             }
@@ -177,6 +180,7 @@ namespace CapaPresentacion
             }
         }
 
+        // Bloquea los controles de captura; la base lo llama al abrir el formulario
         protected override void DeshabilitarCampos()
         {
             cboEstudiante.Enabled = false;
@@ -187,6 +191,7 @@ namespace CapaPresentacion
             btnEliminar.Enabled = false;
         }
 
+        // Desbloquea los controles cuando se pulsa Habilitar
         protected override void HabilitarCampos()
         {
             cboEstudiante.Enabled = true;
@@ -197,6 +202,8 @@ namespace CapaPresentacion
             btnEliminar.Enabled = true;
         }
 
+        // Vacia la nota y vuelve los combos a la primera opcion, el if evita
+        // un error: asignar SelectedIndex = 0 en un combo vacio lanzaria una excepcion
         protected override void LimpiarCampos()
         {
             txtNota.Clear();
@@ -212,6 +219,7 @@ namespace CapaPresentacion
             }
         }
 
+        // Pasa al modo de captura:
         private void btnHabilitar_Click(object sender, EventArgs e)
         {
             CambiarModo(true);
