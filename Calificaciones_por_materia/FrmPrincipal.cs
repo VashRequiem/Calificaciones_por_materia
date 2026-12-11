@@ -1,5 +1,4 @@
-﻿using Calificaciones_por_materia;
-using CapaNegocio;
+﻿using CapaNegocio;
 
 namespace CapaPresentacion
 {
@@ -80,19 +79,17 @@ namespace CapaPresentacion
 			AbrirDialogo(new FrmEntradaCalificacion());
 		}
 
-		private void mnuConsultaEstudiantes_Click(object sender, EventArgs e)
-		{
-			// TODO: abrir FrmConsultaEstudiante cuando exista
-			MessageBox.Show("Esta consulta aún no está disponible.", "Información");
-		}
+        private void mnuConsultaEstudiantes_Click(object sender, EventArgs e)
+        {
+            AbrirDialogo(new FrmConsultaEstudiante());
+        }
 
-		private void mnuConsultaMaterias_Click(object sender, EventArgs e)
-		{    
-		// TODO: abrir FrmConsultaMateria cuando exista
-			MessageBox.Show("Esta consulta aún no está disponible.", "Información");
-		}
+        private void mnuConsultaMaterias_Click(object sender, EventArgs e)
+        {
+            AbrirDialogo(new FrmConsultaMateria());
+        }
 
-		private void mnuConsultaCalificaciones_Click(object sender, EventArgs e)
+        private void mnuConsultaCalificaciones_Click(object sender, EventArgs e)
 		{
 			AbrirDialogo(new FrmConsultaCalificacion());
 		}
