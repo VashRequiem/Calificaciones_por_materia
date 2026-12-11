@@ -99,6 +99,9 @@ namespace CapaPresentacion
 
                 negocio.Agregar(calificacion); //TODO: Si negocio lanza un throw el método se detiene aquí y salta directo al catch
                 //Esta parte me ayuda a limpiar los campos después de guardar y mostrar los datos actualizados en el grid.
+
+                //TODO: De momento muestra los Ids, luego hacer que muestre nombres
+                MessageBox.Show("Se agrego: " + calificacion.ObtenerResumen()); // Muestra la frase armada por el override de Calificacion (polimorfismo).
                 txtNota.Clear();
                 ConfigurarGrid.MostrarCalificaciones(dgvCalificacion, negocio.Listar());
                 LimpiarCampos();
