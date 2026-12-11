@@ -1,4 +1,3 @@
-#nullable enable
 namespace CapaPresentacion
 {
 	internal static class Program
